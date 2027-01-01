@@ -154,7 +154,7 @@ html{background:var(--bg)}body{background:none}
 <label><span>Жанри</span><input id="f-genres" maxlength="200" autocomplete="off" placeholder="Через кому"></label></div>
 <div class="group"><label><span>Що це</span><select id="f-kind"><option value="film">Фільм</option><option value="series">Серіал</option></select></label>
 </div>
-<div class="group" id="lists"><label class="sw" id="bothrow"><span>Найкращі за версією обох</span><input id="f-both" type="checkbox"></label>
+<div class="group" id="lists"><label class="sw" id="bothrow"><span>Найкраще</span><input id="f-both" type="checkbox"></label>
 <label id="whorow"><span>Дивилися</span><select id="f-who"><option value="">Не вказано</option></select></label></div>
 <div class="group"><div class="nt"><span>Відмітки: виберіть або додайте свою</span><div id="tags"></div><div class="newtag"><input id="f-tag" maxlength="40" autocomplete="off" placeholder="Нова відмітка" aria-label="Нова відмітка"><button type="button" id="addtag">Додати</button></div></div>
 <label class="nt"><span>Моя думка (бачать усі, у кого є посилання)</span><textarea id="f-note" rows="3" maxlength="2000" placeholder="Що сподобалося, що запам’яталося"></textarea></label></div>
@@ -165,11 +165,11 @@ const F=['title','original','year','parts','kind','genres','status','who','note'
 const NAME={like:'Сподобалось',ok:'Нормально',dislike:'Не сподобалось'};
 const URL0=location.origin+location.pathname;
 const WHO={};
-// Що показати: «Найкращі» це частина того самого списку
-const SHOW=[['','Усі'],['best','Найкращі за версією обох','Найкращі']];
+// Що показати: «Найкраще» це частина того самого списку
+const SHOW=[['','Усі'],['best','Найкраще']];
 const TAB={seen:'Переглянуто',want:'Хочу подивитися'};
 const S={tab:'seen',q:'',kind:'',who:'',sort:''};
-// Старі посилання на «Найкращі» відкривають цей самий список із фільтром
+// Старі посилання на «Найкраще» відкривають цей самий список із фільтром
 const best=()=>location.hash==='#both';
 let edit=false,notes={},memo='',assets=null,img='',db=null,items=null,editing=null,back=null,toastT;
 let grid=false;try{grid=localStorage.getItem('look')==='grid'}catch{}
