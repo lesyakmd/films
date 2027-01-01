@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>Фільми та серіали</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-title" content="Фільми">
+<meta property="og:title" content="Фільми та серіали">
+<meta property="og:description" content="Що я подивилася і як оцінила">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#000,#fff);--soft:light-dark(#65656b,#a1a1a8);--line:light-dark(#d8d8dc,#38383a);--fill:light-dark(#e3e3e9,#2c2c2e);--on:light-dark(#fff,#636366);--red:light-dark(#d70f37,#ff4562);--duo:light-dark(#4a7fb8,#a3c8ee);--solo:light-dark(#c0628d,#f0b3cc);--tag:light-dark(#d9cbf8,#5a4b82);--tagt:light-dark(#4b3a78,#e9e0ff);--star:light-dark(#f59e00,#ffd426);--glass:light-dark(#ffffffc7,#2a2a2dc7);--sheet:light-dark(#f2f2f7,#1c1c1e);--cell:light-dark(#fff,#2c2c2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:90px;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;min-height:44px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.in{width:min(720px,100%);margin:auto;padding-inline:16px}
+header{padding-top:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:34px;line-height:1.15;font-weight:700;letter-spacing:.2px;margin:0}
+a{color:inherit;text-decoration:none}
+#home{padding-top:14px}.top h1{flex:1;overflow-wrap:break-word}
+.round{flex:none;width:44px;height:44px;border-radius:50%;background:var(--fill);color:var(--red);display:grid;place-items:center}
+#home-link{display:inline-flex;align-items:center;min-height:44px;color:var(--red);margin-left:-8px}
+#vt.long{font-size:27px}
+.door{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 10px;background:var(--card);border-radius:26px;padding:18px;margin-top:16px}
+#memo{margin:26px 4px 0;color:var(--soft);font-size:15px;line-height:1.45;white-space:pre-line}#memo b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+.door:active{opacity:.6}.door>svg{color:var(--soft)}
+.fan{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.fan .art{width:100%;height:auto;aspect-ratio:2/3}
+.lab{display:grid;gap:2px}.lab b{font-size:22px;font-weight:700;line-height:1.2}.lab i{font-style:normal;color:var(--soft)}
+#add{flex:none;width:44px;height:44px;border-radius:50%;background:var(--red);color:light-dark(#fff,#000);display:grid;place-items:center}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.find{display:flex;align-items:center;margin:12px 0}.find label{flex:1;position:relative}#stop{flex:none;padding-left:12px;color:var(--red)}
+.find svg{position:absolute;left:10px;top:11px;width:20px;height:20px;color:var(--soft)}
+#q{width:100%;height:42px;border:0;border-radius:12px;background:var(--fill);padding:0 12px 0 38px}
+#q::placeholder{color:var(--soft);opacity:1}
+h2{font-size:22px;font-weight:700;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+h2{flex:1}.hd{display:flex;align-items:center;gap:14px;margin:18px 0 6px}.hd h2{margin:0}
+.list.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;background:none;border-radius:0;overflow:visible}
+.list.tiles{position:relative}.cell{position:relative}
+.cell .nb:not(.add){top:0;right:0;width:48px;height:48px;min-height:0}.cell .nb svg.v{display:none}.cell .nb:not(.add) svg.i{width:32px;height:32px;filter:drop-shadow(0 1px 3px #0009)}
+.list.tiles .nq{align-content:start;position:absolute;z-index:2;width:min(270px,100%);max-height:60vh;overflow:auto;margin:0;padding:14px 16px 16px;border-radius:18px;background:light-dark(#fff,#2c2c2e);box-shadow:0 10px 36px #0006,0 0 0 1px #0000000f}.nq>b{padding-right:30px;font-weight:600}.x{position:absolute;top:2px;right:2px;width:44px;height:44px;display:grid;place-items:center;color:var(--soft)}.x svg.i{width:18px;height:18px}
+.tiles .none{grid-column:1/-1;background:var(--card);border-radius:20px}
+.tile{display:block;width:100%}.tile:active{opacity:.55}
+.tile .art{display:block;width:100%;height:auto;aspect-ratio:2/3;border-radius:12px}
+.tile .art b{position:absolute;inset:auto 0 0;padding:26px 8px 8px;font-size:12px;font-weight:600;line-height:1.2;color:#fff;text-shadow:0 1px 2px #0009;overflow-wrap:break-word;background:linear-gradient(#0000,#0009 55%,#000c);text-align:left}
+h2 span{font-size:17px;font-weight:400;color:var(--soft)}
+.list{background:var(--card);border-radius:20px;overflow:hidden}
+.none{margin:0;padding:18px 16px;color:var(--soft);font-size:15px}
+.film{display:flex;flex-wrap:wrap;align-items:center;padding-right:6px;position:relative}
+.open{flex:1 0 100%;display:flex;align-items:center;gap:14px;padding:10px 4px 10px 14px;text-align:left}
+.open:active{opacity:.55}
+.art{flex:none;width:60px;height:88px;border-radius:8px;overflow:hidden;position:relative;background:var(--b)}
+.art svg,.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.txt{flex:1;display:grid;gap:2px;overflow-wrap:break-word}
+.txt b{font-weight:600}
+.txt small{display:inline-block;font-size:13px;font-weight:600;line-height:1.3;padding:2px 8px;border-radius:9px;background:var(--fill);white-space:nowrap;vertical-align:1px}
+.w{position:absolute;top:13px;right:14px;font-size:12px;line-height:1.3;font-weight:500;color:var(--duo)}.w.solo{color:var(--solo)}
+.hasw .txt b{padding-right:42px}
+.txt span{font-size:15px;color:var(--soft)}
+.txt i{font-style:normal;font-size:14px;line-height:1.35}
+.txt em{font-style:normal;font-size:13px;font-weight:600;color:var(--red)}
+.act{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--soft)}
+.act.on{color:var(--star)}.act.on svg{fill:currentColor}
+#msg{padding:44px 24px;text-align:center;color:var(--soft)}
+#pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.pill{position:relative;display:inline-flex}
+.pill{align-items:center;min-height:36px;border-radius:18px;padding:0 22px 0 10px;background:var(--fill);font-size:13px;font-weight:500;white-space:nowrap}
+.pill:has(select:focus-visible){outline:2px solid var(--red)}
+/* Справжній список лежить прозорий зверху; 16px, щоб iPhone не збільшував сторінку */
+.pill select{appearance:none;-webkit-appearance:none;position:absolute;inset:-4px 0;width:100%;height:44px;opacity:0;border:0;font-size:16px;cursor:pointer}
+.pill::after{content:"";position:absolute;right:10px;top:13px;width:5px;height:5px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.pill.solo{color:var(--solo)}.pill.duo{color:var(--duo)}
+.bad{--cb:light-dark(#f8c9ce,#6b2a33);--ct:light-dark(#8a1c2b,#ffd5da)}.mid{--cb:light-dark(#fae8a4,#5c4d16);--ct:light-dark(#6b5200,#ffeeb0)}.good{--cb:light-dark(#c2ebc8,#24552f);--ct:light-dark(#1d5f2c,#cdf5d3)}
+.score{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--cb);color:var(--ct);font-size:14px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.pw{position:relative;flex:none;display:flex}.pw .score{position:absolute;left:-7px;top:-7px;width:30px;height:30px;font-size:15px;box-shadow:0 2px 6px #0003}.tile .score{position:absolute;left:6px;top:6px;width:30px;height:30px;font-size:15px;box-shadow:0 2px 6px #0004}
+#view.srch :is(#home-link,.top,.hd,#pills),#view.srch #tabs{display:none}body:has(#view.srch){min-height:130vh}#q:focus-visible{outline:0}#view.srch header{position:sticky;top:0;z-index:4;padding-top:8px;background:var(--bg)}#view.srch .find{margin:0;padding-bottom:8px}
+#score{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}#score button{min-height:44px;border-radius:10px;background:var(--fill);font-size:16px;font-weight:600}
+#score .on{background:var(--cb);color:var(--ct)}#score [aria-pressed=true]{background:var(--ct);color:var(--cb)}
+.ends{display:flex;justify-content:space-between;margin:6px 0 0;font-size:13px;color:var(--soft)}
+label+.nt{border-top:1px solid var(--line)}
+#tabs{position:sticky;z-index:3;top:8px;margin:14px auto 0;width:min(528px,calc(100% - 32px));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;border-radius:32px;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);border:1px solid light-dark(#ffffffd0,#ffffff24);box-shadow:0 2px 12px #0000001f}
+#tabs button{display:grid;justify-items:center;align-content:center;gap:1px;height:54px;border-radius:28px;font-size:13px;font-weight:500}
+#tabs [aria-pressed=true]{color:var(--red);background:light-dark(#0000000f,#ffffff1c)}
+#tabs [aria-pressed=true] svg{fill:currentColor}#tabs [aria-pressed=true] .cut{stroke:light-dark(#fff,#1c1c1e)}
+#toast{position:fixed;z-index:4;left:16px;right:16px;bottom:96px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:light-dark(#1c1c1e,#f2f2f7);color:light-dark(#fff,#000);padding:2px 18px;min-height:44px;border-radius:22px;display:flex;align-items:center;gap:14px;font-size:15px}
+#toast button{color:light-dark(#ff6b82,#c40d31);font-weight:600}
+dialog{color:var(--ink);background:var(--sheet);border:0;padding:0 16px calc(24px + env(safe-area-inset-bottom,0px));margin:auto auto 0;width:min(560px,100%);max-width:100%;max-height:92dvh;overflow:auto;border-radius:28px 28px 0 0}
+dialog[open]{animation:up .32s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(100%)}}
+dialog::backdrop{background:#0006}
+@media(min-width:700px){dialog{margin:auto;border-radius:28px}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+.bar{position:sticky;top:0;z-index:1;background:var(--sheet);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:10px 0 8px}
+.bar strong{font-weight:600}.bar button{color:var(--red);justify-self:start}.bar #save{justify-self:end;font-weight:600}.bar button:disabled{opacity:.4}
+.group{background:var(--cell);border-radius:20px;margin:8px 0 18px;overflow:hidden}
+.group label{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 16px;position:relative}
+.group label+label::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--line)}
+.group label>span{flex:none;width:92px}
+.group input:not([type=checkbox]),.group select{flex:1;border:0;background:none;height:50px;padding:0;width:100%;text-align:right;outline-offset:-3px}
+.group select{appearance:none;-webkit-appearance:none;color:var(--red);text-align-last:right}
+.group input::placeholder{color:var(--soft);opacity:1}
+.group .sw>span{flex:1}
+.sw input{appearance:none;-webkit-appearance:none;margin:0;flex:none;width:51px;height:31px;border-radius:16px;background:light-dark(#d1d1d6,#48484a);position:relative;transition:background .2s}
+.sw input::after{content:"";position:absolute;width:27px;height:27px;border-radius:50%;background:#fff;top:2px;left:2px;transition:left .2s;box-shadow:0 1px 3px #0004}
+.sw input:checked{background:var(--red)}.sw input:checked::after{left:22px}
+textarea{font:inherit;color:inherit;width:100%;border:0;background:none;padding:0;resize:vertical;min-height:80px;outline-offset:4px}textarea::placeholder{color:var(--soft);opacity:1}
+.tag{display:inline-block;min-height:0;font-size:15px;line-height:1.25;padding:7px 13px;border-radius:17px;background:var(--fill);overflow-wrap:anywhere;text-align:left}
+#tags{display:flex;flex-wrap:wrap;gap:8px}#tags .tag{min-height:36px}#tags [aria-pressed=true]{background:var(--tag);color:var(--tagt);font-weight:600}
+.group .newtag{display:flex;gap:12px;align-items:center}.group .newtag input{text-align:left}.newtag button{color:var(--red);flex:none}
+.nq{align-content:center}.nq .tags{align-items:center;display:flex;flex-wrap:wrap;gap:6px}.nq .tag{background:var(--tag);color:var(--tagt);font-size:14px;padding:4px 11px}
+.nt+.nt{border-top:1px solid var(--line)}.group label.nt::before{display:none}
+.group .nt{display:block;padding:12px 16px}.group .nt>span{display:block;width:auto;margin-bottom:6px;font-size:15px;color:var(--soft)}
+.nb{position:absolute;top:34px;right:3px;width:44px;height:44px;display:grid;place-items:center;color:var(--soft)}.nb svg.i{width:27px;height:27px;stroke-width:1.6}
+.nb:not(.add){top:30px;min-height:54px;color:var(--tagt);align-content:center;gap:0}.nb:not(.add) svg.i{width:33px;height:33px;stroke-width:1.3}.nb:not(.add) .c{fill:var(--tag);stroke:none}.nb .d{stroke-width:2.2}
+.nb:not(.add) svg.v{width:15px;height:15px;stroke-width:2.8;transition:transform .2s}.nb[aria-expanded=true] svg.v{transform:rotate(180deg)}@media(prefers-reduced-motion:reduce){.nb svg.v{transition:none}}.nb.add{opacity:.6}.nb:active{opacity:.4}
+.hasc .txt{padding-right:34px}.hasc .hasw .txt b{padding-right:10px}
+.nq{display:grid;gap:8px;text-align:left;font-size:15px;margin-left:88px;width:calc(100% - 96px);margin-bottom:12px;padding:2px 0;white-space:pre-line;overflow-wrap:anywhere}
+#pic{display:flex;align-items:center;gap:16px;justify-content:center;margin:6px 0 16px}
+#pv{width:80px;height:118px;object-fit:cover;border-radius:10px}
+#pic div{display:flex;flex-direction:column}
+#pic label,#nopic{color:var(--red);min-height:44px;display:flex;align-items:center;cursor:pointer}
+#pic input{position:absolute;opacity:0;width:1px;height:1px}#pic label:focus-within{outline:3px solid var(--red);border-radius:8px}
+#del{width:100%;background:var(--cell);border-radius:20px;min-height:50px;color:var(--red)}
+#err{margin:0 4px 14px;color:var(--red);text-align:center}
+/* Скло: м'яке кольорове тло, а на ньому прозорі картки */
+:root{--gl:light-dark(#ffffff80,#ffffff17);--edge:inset 0 1px 0 light-dark(#fff,#ffffff38),inset 0 0 0 1px light-dark(#ffffff9e,#ffffff1c),0 6px 20px light-dark(#4b3a7817,#0005)}
+body::before{content:"";position:fixed;inset:-10vh 0;z-index:-1;background:radial-gradient(70% 42% at 8% 12%,light-dark(#dccdfb,#3a2a63),#0000),radial-gradient(75% 45% at 100% 38%,light-dark(#fbd3e2,#522640),#0000),radial-gradient(85% 45% at 10% 72%,light-dark(#c9e2fb,#1d3c5c),#0000),radial-gradient(70% 40% at 95% 100%,light-dark(#d9d3fb,#33285a),#0000),var(--bg)}
+html{background:var(--bg)}body{background:none}
+.list:not(.tiles){display:grid;gap:10px;background:none;border-radius:0;overflow:visible}
+.film,.door,.none,.tiles .none,.round,.pill,#q{background:var(--gl);box-shadow:var(--edge)}.film,.none{border-radius:22px}
+#tabs{background:light-dark(#ffffff8f,#ffffff1a);border:0;box-shadow:var(--edge)}#tabs [aria-pressed=true]{background:light-dark(#ffffffb8,#ffffff24)}
+#view.srch header{background:none}#view.srch header::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);background:light-dark(#f2f2f780,#0006)}#view.srch main{padding-top:10px}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:root{--gl:var(--card)}body::before{background:var(--bg)}}
+</style></head><body>
+<section id="home" class="in" hidden><div class="top"><h1 style="font-size:min(30px,7.6vw)">Фільми та серіали</h1><button id="link0" class="round" aria-label="Скопіювати посилання на головну" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3A4.5 4.5 0 0 0 13 4.6l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></button></div>
+<a class="door" id="d-both" href="#both"><span class="fan"></span><span class="lab"><b>Найкращі</b><i></i></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+<a class="door" id="d-lesia" href="#lesia"><span class="fan"></span><span class="lab"><b>Моє</b><i></i></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><div id="memo" hidden><b>Бачу тільки я</b><span></span></div></section>
+<div id="view" hidden><header class="in"><a id="home-link" href="#home" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Фільми та серіали</a>
+<div class="top"><h1 id="vt"></h1><button id="link1" class="round" aria-label="Скопіювати посилання на цей список" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3A4.5 4.5 0 0 0 13 4.6l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></button><button id="add" aria-label="Додати фільм" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div class="find"><label><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="q" type="search" placeholder="Пошук" aria-label="Пошук у списку" enterkeyhint="search" autocomplete="off"></label><button id="stop" hidden>Скасувати</button></div>
+</header>
+<nav id="tabs" aria-label="Враження">
+<button data-t="seen" id="t-seen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="cut" d="M8 12.3l2.8 2.8L16 9.6" fill="none"/></svg>Переглянуто</button>
+<button data-t="want" id="t-want"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11V20.5L12 16.2l-5.5 4.3z"/></svg>Хочу подивитися</button></nav>
+<main class="in"><div class="hd"><h2><b id="head"></b><span id="count"></span></h2><button id="look" class="round"></button></div>
+<div id="pills"><label class="pill"><span></span><select id="kind" aria-label="Фільми чи серіали"><option value="">Фільми та серіали</option><option value="film">Фільми</option><option value="series">Серіали</option></select></label><label class="pill" id="whopill"><span></span><select id="who" aria-label="Хто дивився"><option value=""></option><option value="solo"></option><option value="duo"></option></select></label><label class="pill" id="sortpill"><span></span><select id="sort" aria-label="Порядок"><option value="" data-s="Нові">Спершу нові</option><option value="score" data-s="Оцінка">За оцінкою</option><option value="name" data-s="Назва">За назвою</option></select></label></div>
+<div id="grid"></div></main><footer class="in" style="margin-top:28px;color:var(--soft);font-size:13px">Постери: <a href="https://www.themoviedb.org" style="text-decoration:underline">TMDB</a>. Сайт не пов’язаний із TMDB і не схвалений ним.</footer></div>
+<p id="msg" class="in" role="status">Завантажую списки…</p>
+<div id="toast" role="status" hidden><span></span><button id="undo">Повернути</button></div>
+<dialog id="dlg" aria-labelledby="dh"><form id="form">
+<div class="bar"><button type="button" id="cancel">Скасувати</button><strong id="dh"></strong><button id="save">Зберегти</button></div>
+<p id="err" role="alert" hidden></p>
+<div class="group"><label><span>Статус</span><select id="f-status"><option value="seen">Вже дивилася</option><option value="want">Хочу подивитися</option></select></label>
+<div class="nt" id="scorebox"><span>Моя оцінка</span><div id="score" role="group" aria-label="Оцінка від 1 до 10"></div><p class="ends"><span>дуже погано</span><span>дуже добре</span></p></div></div>
+<div id="pic" hidden><img id="pv" alt="" hidden><div><label><span id="pt">Додати картинку</span><input id="f-file" type="file" accept="image/*"></label><button type="button" id="nopic" hidden>Прибрати</button></div></div>
+<div class="group"><label><span>Назва</span><input id="f-title" required maxlength="200" autocomplete="off" placeholder="Українською"></label>
+<label><span>Оригінал</span><input id="f-original" maxlength="200" autocomplete="off" placeholder="Назва в оригіналі"></label>
+<label><span>Рік</span><input id="f-year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="Чотири цифри" autocomplete="off" placeholder="2024"></label>
+<label><span>Частин</span><input id="f-parts" inputmode="numeric" pattern="[1-9][0-9]?" maxlength="2" title="Число від 1 до 99" autocomplete="off" placeholder="Якщо їх декілька"></label>
+<label><span>Жанри</span><input id="f-genres" maxlength="200" autocomplete="off" placeholder="Через кому"></label></div>
+<div class="group"><label><span>Що це</span><select id="f-kind"><option value="film">Фільм</option><option value="series">Серіал</option></select></label>
+</div>
+<div class="group" id="lists"><label class="sw" id="bothrow"><span>У списку «Найкращі»</span><input id="f-both" type="checkbox"></label>
+<label class="sw" id="lesiarow"><span>У списку «Моє»</span><input id="f-lesia" type="checkbox"></label>
+<label id="whorow"><span>Дивилися</span><select id="f-who"><option value="">Не вказано</option><option value="solo"></option><option value="duo"></option></select></label></div>
+<div class="group"><div class="nt"><span>Відмітки: виберіть або додайте свою</span><div id="tags"></div><div class="newtag"><input id="f-tag" maxlength="40" autocomplete="off" placeholder="Нова відмітка" aria-label="Нова відмітка"><button type="button" id="addtag">Додати</button></div></div>
+<label class="nt"><span>Моя думка (бачать усі, у кого є посилання)</span><textarea id="f-note" rows="3" maxlength="2000" placeholder="Що сподобалося, що запам’яталося"></textarea></label></div>
+<button type="button" id="del">Видалити</button></form></dialog>
+<script>{
+const $=i=>document.getElementById(i);
+const F=['title','original','year','parts','kind','genres','status','who','note','both','lesia'],BOX=['both','lesia'];
+const NAME={like:'Сподобалось',ok:'Нормально',dislike:'Не сподобалось'},VIEW={both:'Найкращі',lesia:'Фільми та серіали'};
+const URL0=location.origin+location.pathname;
+const WHO={};
+const TAB={seen:'Переглянуто',want:'Хочу подивитися'};
+const S={tab:'seen',q:'',kind:'',who:'',sort:''};
+const at=()=>'lesia';
+// Гість, який прийшов за посиланням на один список, бачить тільки його
+const entry=at();
+let V=entry,edit=false,notes={},memo='',assets=null,img='',db=null,items=null,editing=null,back=null,toastT;
+let grid=false;try{grid=localStorage.getItem('look')==='grid'}catch{}
+const norm=s=>String(s??'').toLowerCase().trim().replace(/[’'`ʼ]/g,'').replace(/ё/g,'е').replace(/\s+/g,' ');
+const list=v=>Array.isArray(v)?v.map(String):[];
+// Афіші: колір тла, колір літер, малюнок (поле 100×150, назва вгорі)
+const ART={
+'Кримінал':['#f0b429','#2a1500',c=>[70,82,94,106,118,130,142].map((y,i)=>`<path d="M${-5+i*3} ${y}H105v6H${-5+i*3}z" fill="#2a1500"/>`).join('')+'<circle cx="68" cy="112" r="15" fill="#c9302c"/>'],
+'Драми':['#1f5673','#fff',c=>'<path d="M100 60L10 150H100z" fill="#2f7ea3"/><ellipse cx="55" cy="140" rx="42" ry="12" fill="#ffe08a"/><path d="M49 138c0-16 2-24 6-24s6 8 6 24z" fill="#10212c"/><circle cx="55" cy="108" r="6" fill="#10212c"/>'],
+'Трилери':['#b3202e','#fff',c=>[46,36,26,16,6].map((r,i)=>`<circle cx="62" cy="112" r="${r}" fill="${i%2?'#b3202e':'#240509'}"/>`).join('')],
+'Фентезі':['#3d2c6d','#fff',c=>'<circle cx="74" cy="82" r="14" fill="#ffd98a"/><path d="M0 128L26 92l18 24 20-30 36 44v20H0z" fill="#6a4fb0"/><path d="M20 150v-34h6v-8h6v8h8v-20l7-12 7 12v20h8v-8h6v8h6v34z" fill="#1d1338"/>'],
+'Мелодрами':['#f29ca3','#4a0d1c',c=>'<circle cx="38" cy="112" r="30" fill="#d8344f"/><circle cx="66" cy="112" r="30" fill="#7c1230" fill-opacity=".75"/>'],
+'Комедії':['#ff7a3d','#2a0d00',c=>[...Array(12)].map((_,i)=>`<path d="M50 118L42 20h16z" fill="#ffb347" transform="rotate(${i*30+15} 50 118)"/>`).join('')+'<circle cx="50" cy="118" r="27" fill="#ffe26a"/><path d="M34 118a16 16 0 0 0 32 0z" fill="#2a0d00"/>'],
+'Фантастика':['#0f3d4c','#fff',c=>'<circle cx="56" cy="112" r="28" fill="#f2784b"/><path d="M30 122a28 28 0 0 0 53-2c-14 8-36 9-53 2z" fill="#b8452a"/><ellipse cx="56" cy="112" rx="48" ry="9" fill="none" stroke="#ffe0a8" stroke-width="4" transform="rotate(-18 56 112)"/>'],
+'Детективи':['#d9d2bd','#1f1c14',c=>'<path d="M62 118l30 30" stroke="#1f1c14" stroke-width="11" stroke-linecap="round"/><circle cx="46" cy="102" r="27" fill="#1f1c14"/><circle cx="46" cy="102" r="20" fill="#7fb8bd"/><path d="M34 96a14 14 0 0 1 12-9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>'],
+'Історичні':['#8a5a2b','#fff',c=>[0,34,68].map(x=>`<path d="M${x+2} 150v-38a15 15 0 0 1 30 0v38z" fill="#3b2008"/><path d="M${x+9} 150v-36a11 11 0 0 1 23 0v36z" fill="#e8b563"/>`).join('')],
+'Бойовики':['#22262b','#fff',c=>'<path d="M50 70l9 24 24-11-11 24 26 8-26 9 13 24-26-10-9 24-9-24-26 10 13-24-26-9 26-8-11-24 24 11z" fill="#ff5a2a"/><path d="M50 94l5 12 13-3-6 12 12 5-12 5-12 12-12-12-12-5 12-5-6-12 13 3z" fill="#ffd34d"/>']};
+ART['']=['#6d1326','#fff',c=>'<path d="M8 92l84-14v14z" fill="#fff3e2"/><path d="M8 96h84v44H8z" fill="#240509"/><path d="M22 90l12-2-8 8h-12zM46 86l12-2-8 12H38zM70 82l12-2-8 16H62z" fill="#240509"/>'];
+const ALIAS={'Детектив':'Детективи','Пригоди':'Бойовики','Військові':'Бойовики','Жахи':'Трилери','Драма':'Драми','Комедія':'Комедії','Трилер':'Трилери','Мелодрама':'Мелодрами','Бойовик':'Бойовики'};
+const art=x=>{const g=list(x.genres).map(s=>ALIAS[s]||s).filter(s=>s&&Object.hasOwn(ART,s));let h=0;for(const c of String(x.title))h=(h*31+c.codePointAt(0))>>>0;return ART[g.length?g[h%g.length]:'']};
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+const inL=x=>x.status==='want'?['lesia']:Array.isArray(x.lists)?x.lists.map(String):['both'];
+const tabOf=x=>x.status==='want'?'want':'seen';
+const scoreOf=x=>{const n=Number(x.score);return Number.isInteger(n)&&n>=1&&n<=10&&tabOf(x)==='seen'?n:0};
+// Оцінка видно лише в «Моє»: це думка однієї людини
+// Спершу збіг у назві, потім у жанрах і думках
+const hit=(x,q)=>{const t=[norm(x.title),norm(x.original)];return t.some(k=>k.startsWith(q))?3:t.some(k=>k.includes(' '+q))?2:t.some(k=>k.includes(q))?1:0};
+const tone=n=>n>7?'good':n>1?'mid':'bad';
+const badge=x=>{const n=scoreOf(x);if(!n)return[];const b=el('span','score '+tone(n),n);b.setAttribute('aria-label','Оцінка '+n+' з 10');return[b]};
+let finding=false;const endFind=()=>{finding=false;S.q=$('q').value=''};
+const inTab=(x,t)=>V==='both'||tabOf(x)===t;
+const src=i=>/^[\w.-]+$/.test(i||'')?'img/'+i+'.jpg':'';
+function pic(x){
+ const [b,,draw]=art(x),a=el('span','art');a.style.setProperty('--b',b);a.innerHTML='<svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'+draw()+'</svg>';
+ const u=src(x.img);if(u){const i=el('img');i.alt='';i.decoding='async';i.onerror=()=>{i.onerror=()=>i.remove();i.src='img/'+x.img+'.jpg'};i.src=u;a.append(i)}
+ return a}
+const shown=new Set(),CLOUD='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="c" d="M6.5 4h11A3.5 3.5 0 0 1 21 7.5v6a3.5 3.5 0 0 1-3.5 3.5H12l-4.2 3.5a.6.6 0 0 1-1-.5V17h-.3A3.5 3.5 0 0 1 3 13.5v-6A3.5 3.5 0 0 1 6.5 4z"/><path class="d" d="M8 10.5v.01M12 10.5v.01M16 10.5v.01"/></svg><svg class="i v" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8l7 7 7-7"/></svg>',EMPTY='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11A3.5 3.5 0 0 1 21 7.5v6a3.5 3.5 0 0 1-3.5 3.5H12l-4.2 3.5a.6.6 0 0 1-1-.5V17h-.3A3.5 3.5 0 0 1 3 13.5v-6A3.5 3.5 0 0 1 6.5 4z"/><path d="M12 7.8v5.4M9.3 10.5h5.4"/></svg>';
+// Бульбашка з моєю думкою: кнопка і те, що вона відкриває
+function thought(x,d,empty){const title=String(x.title??''),tg=list(x.tags),has=notes[x.id]||tg.length;if(!has&&!empty)return[];
+ const toNote=()=>{openForm(x);$('tags').parentNode.scrollIntoView({block:'start'})},b=el('button',has?'nb':'nb add');b.id='n-'+x.id;b.innerHTML=has?CLOUD:EMPTY;b.setAttribute('aria-label',(has?'Моя думка: ':'Додати думку: ')+title);d.classList.add('hasc');
+ if(!has){b.onclick=toNote;return[b]}
+ const q=el(edit&&!grid?'button':'div','nq');q.id='e-'+x.id;if(edit&&!grid){q.title='Змінити';q.onclick=toNote}
+ if(grid){const h=el('b','',title),c=el('button','x');c.setAttribute('aria-label','Закрити');c.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';q.append(h,c)}
+ if(tg.length){const r=el('span','tags');r.append(...tg.map(t=>el('span','tag',t)));q.append(r)}
+ if(notes[x.id])q.append(el('span','',notes[x.id]));
+ if(grid){q.hidden=true;b.setAttribute('aria-expanded',false);b.onclick=e=>{e.stopPropagation();const open=q.hidden;closePop();if(!open)return;
+   // Віконце поверх афіш, поруч із бульбашкою
+   q.hidden=false;b.setAttribute('aria-expanded',true);const box=q.offsetParent,left=d.offsetLeft+d.offsetWidth-q.offsetWidth;q.style.left=Math.max(0,Math.min(left,box.clientWidth-q.offsetWidth))+'px';q.style.top=d.offsetTop+44+'px';
+   const over=q.getBoundingClientRect().bottom+12-innerHeight;if(over>0)scrollBy({top:over,behavior:'smooth'})};return[b,q]}
+ const set=()=>{const on=shown.has(x.id);q.hidden=!on;b.setAttribute('aria-expanded',on)};set();
+ b.onclick=()=>{shown.has(x.id)?shown.delete(x.id):shown.add(x.id);set()};return[b,q]}
+const closePop=()=>{for(const q of document.querySelectorAll('.tiles .nq:not([hidden])')){q.hidden=true;$('n-'+q.id.slice(2))?.setAttribute('aria-expanded',false)}};
+// Перший дотик будь-де лише закриває віконце
+addEventListener('click',e=>{if(document.querySelector('.tiles .nq:not([hidden])')&&!e.target.closest('.nb')){e.preventDefault();e.stopPropagation();closePop()}},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+function tile(x){const t=String(x.title??''),w=el('div','cell'),b=el('button','tile'),p=pic(x);b.id='p-'+x.id;b.setAttribute('aria-label',t);b.title=t;p.append(el('b','',t),...badge(x));b.append(p);w.append(b);
+ b.onclick=()=>edit?openForm(x):toast([t,x.year].filter(Boolean).join(', '));const [n,q]=thought(x,w,false);if(n)w.append(n);return q?[w,q]:[w]}
+function card(x){
+ const d=el('article','film'),o=el(edit?'button':'div','open'),s=el('span','txt'),title=String(x.title??'');
+ o.id='p-'+x.id;const tt=el('b','',title+' '),n=Number(x.parts);if(n>1)tt.append(el('small','',n+' '+plural(n,'частина','частини','частин')));s.append(tt);
+ if(x.original&&norm(x.original)!==norm(title))s.append(el('span','',x.original));
+ const mt=el('span');mt.append([x.year,x.kind==='series'?'Серіал':'Фільм',V==='lesia'&&tabOf(x)==='seen'&&!scoreOf(x)&&Object.hasOwn(NAME,x.rate||'')?NAME[x.rate].toLowerCase():''].filter(Boolean).join(' · '));s.append(mt);
+ if(edit&&V==='lesia'&&Object.hasOwn(WHO,x.who||'')){o.classList.add('hasw');o.append(el('small','w '+x.who,WHO[x.who]))}
+ const g=list(x.genres);if(g.length)s.append(el('i','',g.join(', ')));
+ if(S.q&&V==='lesia'&&tabOf(x)==='want')s.append(el('em','',TAB[tabOf(x)]));
+ const pw=el('span','pw');pw.append(pic(x),...badge(x));o.append(pw,s);if(edit)o.onclick=()=>openForm(x);d.append(o);
+ d.append(...thought(x,d,edit&&V==='lesia'));
+ return d}
+const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c;
+function doors(){const m=edit&&memo;$('memo').hidden=!m;$('memo').lastChild.textContent=m||'';for(const k in VIEW){const v=items.filter(x=>inL(x).includes(k)&&tabOf(x)==='seen'),d=$('d-'+k);
+ d.querySelector('i').textContent=v.length||'Поки порожньо';
+ d.querySelector('.fan').replaceChildren(...(v.length?v.slice(-5):['Драми','Комедії','Фантастика','Мелодрами','Детективи'].map(g=>({genres:[g],title:g}))).map(pic))}}
+const GRID='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>',ROWS='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6v.01M4.5 12v.01M4.5 18v.01"/></svg>';
+function draw(){
+ notes=Object.fromEntries((items||[]).filter(x=>x.note).map(x=>[x.id,String(x.note)]));
+ const ok=!!items;$('home').hidden=!ok||!!V;$('view').hidden=!ok||!V;$('tabs').hidden=V!=='lesia';
+ $('add').hidden=$('link0').hidden=$('link1').hidden=!edit;$('home-link').hidden=!edit&&!!entry;
+ if(V){$('vt').textContent=VIEW[V];$('vt').className=V==='both'?'long':''}
+ if(ok&&!V){$('msg').hidden=true;doors();return}
+ for(const b of $('tabs').children)b.setAttribute('aria-pressed',!S.q&&b.dataset.t===S.tab);
+ $('whopill').hidden=!edit||V!=='lesia';
+ // У «Хочу подивитися» оцінок ще немає
+ const ws=V==='lesia'&&S.tab==='want';if(ws&&S.sort==='score')S.sort='';const so=$('sort');if(ws!==(so.options.length<3))so.replaceChildren(...[['','Спершу нові','Нові'],...(ws?[]:[['score','За оцінкою','Оцінка']]),['name','За назвою','Назва']].map(([v,t,c])=>{const o=new Option(t,v);o.dataset.s=c;return o}));$('whopill').className='pill '+S.who;
+ for(const k of ['kind','who','sort']){const e=$(k);e.value=S[k];e.previousElementSibling.textContent=e.selectedOptions[0].dataset.s||e.selectedOptions[0].text}
+ const fs=finding||!!S.q;$('view').classList.toggle('srch',fs);$('stop').hidden=!fs;
+ $('head').textContent=S.q?'Знайдено':V==='both'?'Усі разом':TAB[S.tab];
+ $('look').innerHTML=grid?ROWS:GRID;$('look').setAttribute('aria-label',grid?'Показати списком':'Показати картинками');
+ if(!items)return;
+ const q=norm(S.q),v=items.filter(x=>inL(x).includes(V)&&(q?norm([x.title,x.original,x.year,notes[x.id],...list(x.tags),...list(x.genres)].join(' ')).includes(q):inTab(x,S.tab))&&(q||!S.kind||(x.kind||'film')===S.kind)&&(q||!edit||V!=='lesia'||!S.who||x.who===S.who))
+  .sort((a,b)=>(q?hit(b,q)-hit(a,q):0)||(S.sort==='score'?scoreOf(b)-scoreOf(a):0)||(S.sort==='name'?String(a.title).localeCompare(String(b.title),'uk'):0)||String(b.addedAt??'').localeCompare(String(a.addedAt??''))||String(a.title).localeCompare(String(b.title),'uk'));
+ const had=document.activeElement?.id;
+ const l=el('div',grid?'list tiles':'list');l.append(...(v.length?(grid?v.flatMap(tile):v.map(card)):[el('p','none',S.kind==='film'?'Тут поки немає фільмів.':S.kind==='series'?'Тут поки немає серіалів.':'Тут поки порожньо.')]));
+ $('grid').replaceChildren(...(v.length||!q?[l]:[]));$('count').textContent=v.length;
+ if(had&&/^[pwsne]-/.test(had))$(had)?.focus({preventScroll:true});
+ $('msg').hidden=!!v.length||!q;
+ $('msg').textContent='Нічого не знайдено.'}
+function toast(t,undo){clearTimeout(toastT);back=undo||null;$('toast').hidden=false;$('toast').firstChild.textContent=t;$('undo').hidden=!undo;toastT=setTimeout(()=>$('toast').hidden=true,undo?6000:3500)}
+$('undo').onclick=async()=>{const f=back;if(!f)return;back=null;try{await f();toast('Повернуто')}catch{toast('Не вдалося повернути. Спробуйте ще раз',f)}};
+const read=()=>({...Object.fromEntries(F.map(k=>{const e=$('f-'+k);return[k,BOX.includes(k)?e.checked:e.value]})),img,tags,score});
+function setPic(id){img=id||'';$('pv').hidden=$('nopic').hidden=!src(img);if(src(img))$('pv').src=src(img);$('pt').textContent=img?'Замінити картинку':'Додати картинку'}
+async function shrink(f){const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,600/i.naturalWidth,900/i.naturalHeight),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return await new Promise((a,b)=>c.toBlob(x=>x?a(x):b(),'image/jpeg',.85))}finally{URL.revokeObjectURL(u)}}
+const fill=v=>{for(const k of F){const e=$('f-'+k);BOX.includes(k)?e.checked=!!v[k]:e.value=v[k]??''}$('f-status').value=tabOf(v);score=scoreOf(v);rows();drawScore();setPic(v.img);tags=list(v.tags);$('f-tag').value='';drawTags()};
+const err=t=>{$('err').hidden=!t;$('err').textContent=t||''};
+let tags=[],score=0;
+const rows=()=>{const w=$('f-status').value==='want';for(const r of $('lists').children)if(r.id!=='whorow')r.hidden=w;$('scorebox').hidden=w||!$('f-lesia').checked;$('whorow').hidden=!w&&!$('f-lesia').checked;$('whorow').firstChild.textContent=w?'Хто дивитиметься':'Дивилися'};
+// Повторний дотик до тієї самої цифри знімає оцінку
+function drawScore(){$('score').replaceChildren(...[1,2,3,4,5,6,7,8,9,10].map(n=>{const b=el('button',n<=score?'on '+tone(score):'',n);b.type='button';b.setAttribute('aria-pressed',n===score);b.onclick=()=>{score=n===score?0:n;drawScore()};return b}))}
+// Відмітки: усе, що вже є на якомусь фільмі, можна вибрати й для іншого
+function drawTags(){const all=new Map();for(const t of [...tags,...(items||[]).flatMap(x=>list(x.tags))])if(!all.has(norm(t)))all.set(norm(t),t);
+ $('tags').replaceChildren(...[...all.values()].map(t=>{const on=tags.some(y=>norm(y)===norm(t)),b=el('button','tag',t);b.type='button';b.setAttribute('aria-pressed',on);
+  b.onclick=()=>{tags=on?tags.filter(y=>norm(y)!==norm(t)):[...tags,t];drawTags()};return b}))}
+function addTag(){const t=$('f-tag').value.trim().replace(/^#+/,'').trim();$('f-tag').value='';if(t&&!tags.some(y=>norm(y)===norm(t)))tags=[...tags,t];drawTags()}
+$('addtag').onclick=()=>{addTag();$('f-tag').focus()};$('f-tag').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addTag()}};
+function openForm(x,vals){editing=x?x.id:null;$('dh').textContent=x?'Редагувати':'Новий фільм';$('del').hidden=!x;err();
+ fill(vals||(x?{...x,note:notes[x.id],both:inL(x).includes('both'),lesia:inL(x).includes('lesia'),kind:x.kind||'film',genres:list(x.genres).join(', ')}:{kind:S.kind||'film',both:V==='both',lesia:V==='lesia',status:V==='lesia'?S.tab:'seen',who:V==='lesia'?S.who:''}));
+ if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+$('f-lesia').onchange=$('f-status').onchange=rows;
+$('nopic').onclick=()=>setPic('');
+$('f-file').onchange=async e=>{const f=e.target.files[0],who=editing;e.target.value='';if(!f)return;err();$('save').disabled=true;$('pt').textContent='Завантажую…';
+ try{const a=await assets.upload(await shrink(f));if($('dlg').open&&editing===who)setPic(a.id)}
+ catch{setPic(img);err('Не вдалося додати картинку. Спробуйте іншу.')}
+ $('save').disabled=false};
+$('add').onclick=()=>openForm(null);$('cancel').onclick=()=>$('dlg').close();
+$('form').onsubmit=async e=>{e.preventDefault();addTag();const {note,both,lesia:mine,who,score:pts,...v}=read(),want=v.status==='want',lesia=want||mine,text=note.trim();v.title=v.title.trim();v.original=v.original.trim();if(!v.title)return err('Напишіть назву.');
+ v.lists=[both&&!want&&'both',lesia&&'lesia'].filter(Boolean);if(lesia){v.score=want?'':pts||'';v.who=who}if(!v.lists.length)return err('Оберіть хоча б один список.');
+ v.genres=v.genres.split(',').map(s=>s.trim()).filter(Boolean);
+ const same=items.find(x=>x.id!==editing&&norm(x.title)===norm(v.title)&&(!v.year||!x.year||String(x.year)===v.year));
+ const seenNow=same?.status==='want'&&!want;
+ if(same&&(editing||!seenNow&&v.lists.every(l=>inL(same).includes(l))))return err('Така назва вже є у ваших списках.');
+ $('save').disabled=true;err();
+ try{const id=editing||same?.id||Date.now().toString(36)+Math.random().toString(36).slice(2,8),ref=db.doc('films/'+id);
+  if(editing)await ref.update({...v,note:text,...(!want&&tabOf(items.find(x=>x.id===id)||{})==='want'?{addedAt:new Date().toISOString()}:{})});
+  else if(same)await ref.update({lists:[...new Set([...inL(same),...v.lists])],...(want?{}:{status:'seen'}),...(seenNow?{addedAt:new Date().toISOString()}:{}),...(lesia&&!want?{score:v.score,who}:{}),...(text?{note:text}:{}),...(tags.length?{tags:[...new Set([...list(same.tags),...tags])]}:{})});
+  else await ref.set({...v,note:text,addedAt:new Date().toISOString()});
+  $('dlg').close();if(V==='lesia'&&lesia){S.tab=v.status;if(S.who!==who)S.who='';draw()}toast(same?'Уже було записано, тож додано й до цього списку':'Збережено')}
+ catch{err('Не вдалося зберегти. Перевірте інтернет і спробуйте ще раз.')}
+ $('save').disabled=false};
+$('del').onclick=async()=>{const x=items.find(i=>i.id===editing);if(!x)return;$('del').disabled=true;
+ try{const {id,...d}=x;await db.doc('films/'+id).delete();$('dlg').close();
+  toast('Видалено: '+x.title,()=>db.doc('films/'+id).set(d))}
+ catch{err('Не вдалося видалити. Спробуйте ще раз.')}$('del').disabled=false};
+const copy=h=>async()=>{const u=URL0+(h()?'#'+h():'');try{await navigator.clipboard.writeText(u);toast('Посилання скопійовано')}catch{toast(u)}};
+$('link0').onclick=copy(()=>'');$('link1').onclick=copy(()=>V);
+addEventListener('hashchange',()=>{V=at();if(!V&&entry&&!edit)V=entry;endFind();if($('dlg').open)$('dlg').close();draw();scrollTo(0,0)});
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tab=b.dataset.t;endFind();draw();scrollTo(0,0)};
+$('q').oninput=e=>{S.q=e.target.value.trim();draw();scrollTo(0,0)};
+// Під час пошуку поле стоїть угорі, а знайдене одразу під ним, над клавіатурою
+$('q').onfocus=()=>{if(finding)return;finding=true;draw();scrollTo(0,0);setTimeout(()=>scrollTo(0,0),350)};
+$('q').onkeydown=e=>{if(e.key==='Enter')e.target.blur();if(e.key==='Escape')$('stop').click()};
+$('stop').onclick=()=>{endFind();$('q').blur();draw();scrollTo(0,0)};
+addEventListener('touchmove',()=>{if(document.activeElement===$('q'))$('q').blur()},{passive:true});
+$('kind').onchange=e=>{S.kind=e.target.value;draw()};
+$('look').onclick=()=>{grid=!grid;try{localStorage.setItem('look',grid?'grid':'list')}catch{}draw()};
+$('who').onchange=e=>{S.who=e.target.value;draw()};$('sort').onchange=e=>{S.sort=e.target.value;draw()};
+const hot=self.claude?.hot;
+hot?.snapshot(()=>({...S,form:$('dlg').open?{id:editing,v:read()}:null}));
+async function start(d){
+ d=d||{};if(Object.hasOwn(TAB,d.tab||''))S.tab=d.tab;S.sort=['score','name'].includes(d.sort)?d.sort:'';S.q=$('q').value=d.q||'';S.kind=['film','series'].includes(d.kind)?d.kind:'';S.who=Object.hasOwn(WHO,d.who||'')?d.who:'';draw();
+ let form=d.form;
+ let live=false;
+ const saved=async why=>{if(items)return;try{const r=await fetch('data.json');if(!r.ok)throw 0;const j=await r.json();if(!live){items=j;draw()}}catch{if(!items)$('msg').textContent=why}};
+ const slow=setTimeout(()=>saved('Списки не завантажилися. Перевірте інтернет і відкрийте сторінку знову.'),3500);
+ const use=n=>Promise.resolve(self.claude?.use?.(n)).catch(()=>null);
+ use('assets').then(a=>{assets=a;$('pic').hidden=!a});
+ const can=use('user').then(async u=>u?await u.canEdit():!!await use('assets'));
+ db=await use('db');
+ if(!db){clearTimeout(slow);saved('Не вдалося завантажити списки. Відкрийте сторінку знову.');return}
+ const reopen=()=>{if(form&&edit&&live){const f=form,x=items.find(i=>i.id===f.id);form=null;if(x||!f.id)openForm(x||null,f.v)}};
+ db.collection('films').onSnapshot(s=>{if(!s.docs.length&&s.metadata?.fromCache)return;clearTimeout(slow);live=true;items=s.docs.map(x=>({...x.data(),id:x.id}));draw();reopen()},
+  ()=>{clearTimeout(slow);if(!live)saved('Не вдалося завантажити списки. Відкрийте сторінку знову.');else toast('Зв’язок перервався. Відкрийте сторінку знову')});
+ if(await can){edit=true;draw();reopen();
+  db.collection('notes').onSnapshot(s=>{memo=String(s.docs.find(x=>x.id==='memo')?.data().text??'');draw()},()=>{})}}
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
