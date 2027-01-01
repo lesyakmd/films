@@ -322,7 +322,7 @@ $('who').onchange=e=>{S.who=e.target.value;draw()};$('sort').onchange=e=>{S.sort
 const hot=self.claude?.hot;
 hot?.snapshot(()=>({...S,form:$('dlg').open?{id:editing,v:read()}:null}));
 async function start(d){
- d=d||{};if(Object.hasOwn(TAB,d.tab||''))S.tab=d.tab;S.sort=['score','name'].includes(d.sort)?d.sort:'score';S.q=$('q').value=d.q||'';S.kind=['film','series'].includes(d.kind)?d.kind:'';S.who=SHOW.some(o=>o[0]===d.who)?d.who:'best';draw();
+ d=d||{};if(Object.hasOwn(TAB,d.tab||''))S.tab=d.tab;S.sort=['score','name'].includes(d.sort)?d.sort:'score';S.q=$('q').value=d.q||'';S.kind=['film','series'].includes(d.kind)?d.kind:'';S.who=SHOW.some(o=>o[0]===d.who)?d.who:best()?'best':'';draw();
  let form=d.form;
  let live=false;
  const saved=async why=>{if(items)return;try{const r=await fetch('data.json');if(!r.ok)throw 0;const j=await r.json();if(!live){items=j;draw()}}catch{if(!items)$('msg').textContent=why}};
