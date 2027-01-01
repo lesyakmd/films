@@ -75,7 +75,7 @@ h2 span{font-size:17px;font-weight:400;color:var(--soft)}
 #score .on{background:var(--cb);color:var(--ct)}#score [aria-pressed=true]{background:var(--ct);color:var(--cb)}
 .ends{display:flex;justify-content:space-between;margin:6px 0 0;font-size:13px;color:var(--soft)}
 label+.nt{border-top:1px solid var(--line)}
-#tabs{position:sticky;z-index:3;top:8px;margin:14px auto 0;width:min(528px,calc(100% - 32px));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;border-radius:32px;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);border:1px solid light-dark(#ffffffd0,#ffffff24);box-shadow:0 2px 12px #0000001f}
+#tabs{position:sticky;z-index:3;top:8px;margin:14px auto 0;width:min(528px,calc(100% - 32px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border-radius:32px;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);border:1px solid light-dark(#ffffffd0,#ffffff24);box-shadow:0 2px 12px #0000001f}
 #tabs button{display:grid;justify-items:center;align-content:center;gap:1px;height:54px;border-radius:28px;font-size:13px;font-weight:500}
 #tabs [aria-pressed=true]{color:var(--red);background:light-dark(#0000000f,#ffffff1c)}
 #tabs [aria-pressed=true] svg{fill:currentColor}#tabs [aria-pressed=true] .cut{stroke:light-dark(#fff,#1c1c1e)}
@@ -128,6 +128,7 @@ html{background:var(--bg)}body{background:none}
 #view.srch header{background:none}#view.srch header::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);background:light-dark(#f2f2f780,#0006)}#view.srch main{padding-top:10px}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:root{--gl:var(--card)}body::before{background:var(--bg)}}
 #pills{row-gap:24px;padding-top:18px}.pill::before{content:attr(data-c);position:absolute;left:12px;bottom:100%;padding-bottom:3px;font-size:12px;line-height:1.2;font-weight:400;color:var(--soft);white-space:nowrap;pointer-events:none}
+#tabs button{font-size:min(12.5px,3.15vw);letter-spacing:-.1px;padding-inline:2px;white-space:nowrap}
 </style></head><body>
 <div id="view" hidden><header class="in">
 <div class="top"><h1 id="vt">Фільми та серіали</h1><button id="link1" class="round" aria-label="Скопіювати посилання" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3A4.5 4.5 0 0 0 13 4.6l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></button><button id="add" aria-label="Додати фільм" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
@@ -135,6 +136,7 @@ html{background:var(--bg)}body{background:none}
 </header>
 <nav id="tabs" aria-label="Враження">
 <button data-t="seen" id="t-seen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="cut" d="M8 12.3l2.8 2.8L16 9.6" fill="none"/></svg>Переглянуто</button>
+<button data-t="now" id="t-now"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="cut" d="M10 8.3v7.4l6-3.7z"/></svg>Зараз дивлюся</button>
 <button data-t="want" id="t-want"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11V20.5L12 16.2l-5.5 4.3z"/></svg>Хочу подивитися</button></nav>
 <main class="in"><div class="hd"><h2><b id="head"></b><span id="count"></span></h2><button id="look" class="round"></button></div>
 <div id="pills"><label class="pill" data-c="Тип"><span></span><select id="kind" aria-label="Фільми чи серіали"><option value="" data-s="Усе">Фільми та серіали</option><option value="film">Фільми</option><option value="series">Серіали</option></select></label><label class="pill" id="whopill" data-c="Фільтр"><span></span><select id="who" aria-label="Які показати"></select></label><label class="pill" id="sortpill" data-c="Сортування"><span></span><select id="sort" aria-label="Порядок"><option value="" data-s="Спершу нові">Спершу нові</option><option value="score" data-s="За оцінкою">За оцінкою</option><option value="name" data-s="За назвою">За назвою</option></select></label></div>
@@ -144,7 +146,7 @@ html{background:var(--bg)}body{background:none}
 <dialog id="dlg" aria-labelledby="dh"><form id="form">
 <div class="bar"><button type="button" id="cancel">Скасувати</button><strong id="dh"></strong><button id="save">Зберегти</button></div>
 <p id="err" role="alert" hidden></p>
-<div class="group"><label><span>Статус</span><select id="f-status"><option value="seen">Вже дивилася</option><option value="want">Хочу подивитися</option></select></label>
+<div class="group"><label><span>Статус</span><select id="f-status"><option value="seen">Вже дивилася</option><option value="now">Зараз дивлюся</option><option value="want">Хочу подивитися</option></select></label>
 <div class="nt" id="scorebox"><span>Моя оцінка</span><div id="score" role="group" aria-label="Оцінка від 1 до 10"></div><p class="ends"><span>дуже погано</span><span>дуже добре</span></p></div></div>
 <div id="pic" hidden><img id="pv" alt="" hidden><div><label><span id="pt">Додати картинку</span><input id="f-file" type="file" accept="image/*"></label><button type="button" id="nopic" hidden>Прибрати</button></div></div>
 <div class="group"><label><span>Назва</span><input id="f-title" required maxlength="200" autocomplete="off" placeholder="Українською"></label>
@@ -167,7 +169,7 @@ const URL0=location.origin+location.pathname;
 const WHO={};
 // Що показати: «Найкраще» це частина того самого списку
 const SHOW=[['','Усі'],['best','Найкраще']];
-const TAB={seen:'Переглянуто',want:'Хочу подивитися'};
+const TAB={seen:'Переглянуто',now:'Зараз дивлюся',want:'Хочу подивитися'};
 const S={tab:'seen',q:'',kind:'',who:'',sort:''};
 // Старі посилання на «Найкраще» відкривають цей самий список із фільтром
 const best=()=>location.hash==='#both';
@@ -191,8 +193,8 @@ ART['']=['#6d1326','#fff',c=>'<path d="M8 92l84-14v14z" fill="#fff3e2"/><path d=
 const ALIAS={'Детектив':'Детективи','Пригоди':'Бойовики','Військові':'Бойовики','Жахи':'Трилери','Драма':'Драми','Комедія':'Комедії','Трилер':'Трилери','Мелодрама':'Мелодрами','Бойовик':'Бойовики'};
 const art=x=>{const g=list(x.genres).map(s=>ALIAS[s]||s).filter(s=>s&&Object.hasOwn(ART,s));let h=0;for(const c of String(x.title))h=(h*31+c.codePointAt(0))>>>0;return ART[g.length?g[h%g.length]:'']};
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
-const isBest=x=>x.status!=='want'&&list(x.lists).includes('both'),fits=x=>!S.who||(S.who==='best'?isBest(x):x.who===S.who);
-const tabOf=x=>x.status==='want'?'want':'seen';
+const isBest=x=>tabOf(x)==='seen'&&list(x.lists).includes('both'),fits=x=>!S.who||(S.who==='best'?isBest(x):x.who===S.who);
+const tabOf=x=>['want','now'].includes(x.status)?x.status:'seen',STEP={want:0,now:1,seen:2};
 const scoreOf=x=>{const n=Number(x.score);return Number.isInteger(n)&&n>=1&&n<=10&&tabOf(x)==='seen'?n:0};
 // Спершу збіг у назві, потім у жанрах і думках
 const hit=(x,q)=>{const t=[norm(x.title),norm(x.original)];return t.some(k=>k.startsWith(q))?3:t.some(k=>k.includes(' '+q))?2:t.some(k=>k.includes(q))?1:0};
@@ -232,7 +234,7 @@ function card(x){
  const mt=el('span');mt.append([x.year,x.kind==='series'?'Серіал':'Фільм',tabOf(x)==='seen'&&!scoreOf(x)&&Object.hasOwn(NAME,x.rate||'')?NAME[x.rate].toLowerCase():''].filter(Boolean).join(' · '));s.append(mt);
  if(Object.hasOwn(WHO,x.who||'')){o.classList.add('hasw');o.append(el('small','w '+x.who,WHO[x.who]))}
  const g=list(x.genres);if(g.length)s.append(el('i','',g.join(', ')));
- if(S.q&&tabOf(x)==='want')s.append(el('em','',TAB[tabOf(x)]));
+ if(S.q&&tabOf(x)!=='seen')s.append(el('em','',TAB[tabOf(x)]));
  const pw=el('span','pw');pw.append(pic(x),...badge(x));o.append(pw,s);if(edit)o.onclick=()=>openForm(x);d.append(o);
  d.append(...thought(x,d,edit));
  return d}
@@ -243,8 +245,8 @@ function draw(){
  const ok=!!items;$('view').hidden=!ok;
  $('add').hidden=$('link1').hidden=!edit;const m=edit&&memo;$('memo').hidden=!m;$('memo').lastChild.textContent=m||'';
  for(const b of $('tabs').children)b.setAttribute('aria-pressed',!S.q&&b.dataset.t===S.tab);
- // У «Хочу подивитися» оцінок ще немає
- const ws=S.tab==='want';if(ws&&S.sort==='score')S.sort='';if(ws&&S.who==='best')S.who='';const so=$('sort');if(ws!==(so.options.length<3))so.replaceChildren(...[['','Спершу нові'],...(ws?[]:[['score','За оцінкою']]),['name','За назвою']].map(([v,t,c])=>{const o=new Option(t,v);if(c)o.dataset.s=c;return o}));const wh=SHOW.filter(o=>!ws||o[0]!=='best');if($('who').options.length!==wh.length)$('who').replaceChildren(...wh.map(([v,t,c])=>{const o=new Option(t,v);if(c)o.dataset.s=c;return o}));$('whopill').hidden=wh.length<2;$('whopill').className='pill '+S.who;
+ // Оцінки й «Найкраще» є лише в переглянутого
+ const ws=S.tab!=='seen';if(ws&&S.sort==='score')S.sort='';if(ws&&S.who==='best')S.who='';const so=$('sort');if(ws!==(so.options.length<3))so.replaceChildren(...[['','Спершу нові'],...(ws?[]:[['score','За оцінкою']]),['name','За назвою']].map(([v,t,c])=>{const o=new Option(t,v);if(c)o.dataset.s=c;return o}));const wh=SHOW.filter(o=>!ws||o[0]!=='best');if($('who').options.length!==wh.length)$('who').replaceChildren(...wh.map(([v,t,c])=>{const o=new Option(t,v);if(c)o.dataset.s=c;return o}));$('whopill').hidden=wh.length<2;$('whopill').className='pill '+S.who;
  for(const k of ['kind','who','sort']){const e=$(k);e.value=S[k];e.previousElementSibling.textContent=e.selectedOptions[0].dataset.s||e.selectedOptions[0].text}
  const fs=finding||!!S.q;$('view').classList.toggle('srch',fs);$('stop').hidden=!fs;
  $('head').textContent=S.q?'Знайдено':TAB[S.tab];
@@ -266,7 +268,7 @@ async function shrink(f){const u=URL.createObjectURL(f);try{const i=new Image();
 const fill=v=>{for(const k of F){const e=$('f-'+k);BOX.includes(k)?e.checked=!!v[k]:e.value=v[k]??''}$('f-status').value=tabOf(v);score=scoreOf(v);rows();drawScore();setPic(v.img);tags=list(v.tags);$('f-tag').value='';drawTags()};
 const err=t=>{$('err').hidden=!t;$('err').textContent=t||''};
 let tags=[],score=0;
-const rows=()=>{const w=$('f-status').value==='want';for(const r of $('lists').children)if(r.id!=='whorow')r.hidden=w;$('scorebox').hidden=w;$('whorow').firstChild.textContent=w?'Хто дивитиметься':'Дивилися'};
+const rows=()=>{const st=$('f-status').value,w=st!=='seen';for(const r of $('lists').children)if(r.id!=='whorow')r.hidden=w;$('scorebox').hidden=w;$('whorow').firstChild.textContent={want:'Хто дивитиметься',now:'Хто дивиться',seen:'Дивилися'}[st]};
 // Повторний дотик до тієї самої цифри знімає оцінку
 function drawScore(){$('score').replaceChildren(...[1,2,3,4,5,6,7,8,9,10].map(n=>{const b=el('button',n<=score?'on '+tone(score):'',n);b.type='button';b.setAttribute('aria-pressed',n===score);b.onclick=()=>{score=n===score?0:n;drawScore()};return b}))}
 // Відмітки: усе, що вже є на якомусь фільмі, можна вибрати й для іншого
@@ -285,16 +287,16 @@ $('f-file').onchange=async e=>{const f=e.target.files[0],who=editing;e.target.va
  catch{setPic(img);err('Не вдалося додати картинку. Спробуйте іншу.')}
  $('save').disabled=false};
 $('add').onclick=()=>openForm(null);$('cancel').onclick=()=>$('dlg').close();
-$('form').onsubmit=async e=>{e.preventDefault();addTag();const {note,both,who,score:pts,...v}=read(),want=v.status==='want',text=note.trim();v.title=v.title.trim();v.original=v.original.trim();if(!v.title)return err('Напишіть назву.');
+$('form').onsubmit=async e=>{e.preventDefault();addTag();const {note,both,who,score:pts,...v}=read(),want=v.status!=='seen',text=note.trim();v.title=v.title.trim();v.original=v.original.trim();if(!v.title)return err('Напишіть назву.');
  v.lists=[both&&!want&&'both','lesia'].filter(Boolean);v.score=want?'':pts||'';v.who=who;
  v.genres=v.genres.split(',').map(s=>s.trim()).filter(Boolean);
  const same=items.find(x=>x.id!==editing&&norm(x.title)===norm(v.title)&&(!v.year||!x.year||String(x.year)===v.year));
- const seenNow=same?.status==='want'&&!want;
- if(same&&(editing||!seenNow&&(!both||want||isBest(same))))return err('Така назва вже є у вашому списку.');
+ const ahead=x=>!!x&&STEP[v.status]>STEP[tabOf(x)],up=ahead(same);
+ if(same&&(editing||!up&&(!both||want||isBest(same))))return err('Така назва вже є у вашому списку.');
  $('save').disabled=true;err();
  try{const id=editing||same?.id||Date.now().toString(36)+Math.random().toString(36).slice(2,8),ref=db.doc('films/'+id);
-  if(editing)await ref.update({...v,note:text,...(!want&&tabOf(items.find(x=>x.id===id)||{})==='want'?{addedAt:new Date().toISOString()}:{})});
-  else if(same)await ref.update({lists:[...new Set([...list(same.lists),...v.lists])],...(want?{}:{status:'seen'}),...(seenNow?{addedAt:new Date().toISOString()}:{}),...(!want?{score:v.score,who}:{}),...(text?{note:text}:{}),...(tags.length?{tags:[...new Set([...list(same.tags),...tags])]}:{})});
+  if(editing)await ref.update({...v,note:text,...(ahead(items.find(x=>x.id===id))?{addedAt:new Date().toISOString()}:{})});
+  else if(same)await ref.update({lists:[...new Set([...list(same.lists),...v.lists])],...(up?{status:v.status,addedAt:new Date().toISOString()}:{}),...(!want?{score:v.score}:{}),...(who?{who}:{}),...(text?{note:text}:{}),...(tags.length?{tags:[...new Set([...list(same.tags),...tags])]}:{})});
   else await ref.set({...v,note:text,addedAt:new Date().toISOString()});
   $('dlg').close();S.tab=v.status;if(S.who==='best'?!both:S.who!==who)S.who='';draw();toast(same?'Уже було записано, тож оновлено':'Збережено')}
  catch{err('Не вдалося зберегти. Перевірте інтернет і спробуйте ще раз.')}
