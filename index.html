@@ -240,7 +240,7 @@ function card(x){
  o.id='p-'+x.id;const tt=el('b','',title+' '),n=Number(x.parts);if(n>1)tt.append(el('small','',n+' '+plural(n,'частина','частини','частин')));s.append(tt);
  if(x.original&&norm(x.original)!==norm(title))s.append(el('span','',x.original));
  const mt=el('span');mt.append([x.year,x.kind==='series'?'Серіал':'Фільм',V==='lesia'&&tabOf(x)==='seen'&&!scoreOf(x)&&Object.hasOwn(NAME,x.rate||'')?NAME[x.rate].toLowerCase():''].filter(Boolean).join(' · '));s.append(mt);
- if(edit&&V==='lesia'&&Object.hasOwn(WHO,x.who||'')){o.classList.add('hasw');o.append(el('small','w '+x.who,WHO[x.who]))}
+ if(V==='lesia'&&Object.hasOwn(WHO,x.who||'')){o.classList.add('hasw');o.append(el('small','w '+x.who,WHO[x.who]))}
  const g=list(x.genres);if(g.length)s.append(el('i','',g.join(', ')));
  if(S.q&&V==='lesia'&&tabOf(x)==='want')s.append(el('em','',TAB[tabOf(x)]));
  const pw=el('span','pw');pw.append(pic(x),...badge(x));o.append(pw,s);if(edit)o.onclick=()=>openForm(x);d.append(o);
@@ -258,7 +258,7 @@ function draw(){
  if(V){$('vt').textContent=VIEW[V];$('vt').className=V==='both'?'long':''}
  if(ok&&!V){$('msg').hidden=true;doors();return}
  for(const b of $('tabs').children)b.setAttribute('aria-pressed',!S.q&&b.dataset.t===S.tab);
- $('whopill').hidden=!edit||V!=='lesia';
+ $('whopill').hidden=true;
  // У «Хочу подивитися» оцінок ще немає
  const ws=V==='lesia'&&S.tab==='want';if(ws&&S.sort==='score')S.sort='';const so=$('sort');if(ws!==(so.options.length<3))so.replaceChildren(...[['','Спершу нові','Нові'],...(ws?[]:[['score','За оцінкою','Оцінка']]),['name','За назвою','Назва']].map(([v,t,c])=>{const o=new Option(t,v);o.dataset.s=c;return o}));$('whopill').className='pill '+S.who;
  for(const k of ['kind','who','sort']){const e=$(k);e.value=S[k];e.previousElementSibling.textContent=e.selectedOptions[0].dataset.s||e.selectedOptions[0].text}
@@ -266,7 +266,7 @@ function draw(){
  $('head').textContent=S.q?'Знайдено':V==='both'?'Усі разом':TAB[S.tab];
  $('look').innerHTML=grid?ROWS:GRID;$('look').setAttribute('aria-label',grid?'Показати списком':'Показати картинками');
  if(!items)return;
- const q=norm(S.q),v=items.filter(x=>inL(x).includes(V)&&(q?norm([x.title,x.original,x.year,notes[x.id],...list(x.tags),...list(x.genres)].join(' ')).includes(q):inTab(x,S.tab))&&(q||!S.kind||(x.kind||'film')===S.kind)&&(q||!edit||V!=='lesia'||!S.who||x.who===S.who))
+ const q=norm(S.q),v=items.filter(x=>inL(x).includes(V)&&(q?norm([x.title,x.original,x.year,notes[x.id],...list(x.tags),...list(x.genres)].join(' ')).includes(q):inTab(x,S.tab))&&(q||!S.kind||(x.kind||'film')===S.kind)&&(q||V!=='lesia'||!S.who||x.who===S.who))
   .sort((a,b)=>(q?hit(b,q)-hit(a,q):0)||(S.sort==='score'?scoreOf(b)-scoreOf(a):0)||(S.sort==='name'?String(a.title).localeCompare(String(b.title),'uk'):0)||String(b.addedAt??'').localeCompare(String(a.addedAt??''))||String(a.title).localeCompare(String(b.title),'uk'));
  const had=document.activeElement?.id;
  const l=el('div',grid?'list tiles':'list');l.append(...(v.length?(grid?v.flatMap(tile):v.map(card)):[el('p','none',S.kind==='film'?'Тут поки немає фільмів.':S.kind==='series'?'Тут поки немає серіалів.':'Тут поки порожньо.')]));
