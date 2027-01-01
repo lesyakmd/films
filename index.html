@@ -170,6 +170,8 @@ const WHO={};
 // Що показати: «Найкраще» це частина того самого списку
 const SHOW=[['','Усі'],['best','Найкраще']];
 const TAB={seen:'Переглянуто',now:'Зараз дивлюся',want:'Хочу подивитися'};
+// Фільтр і порядок «Переглянутого», щоб повернути їх після інших вкладок
+let kept=null;
 const S={tab:'seen',q:'',kind:'',who:'',sort:''};
 // Старі посилання на «Найкраще» відкривають цей самий список із фільтром
 const best=()=>location.hash==='#both';
@@ -249,7 +251,7 @@ function draw(){
  const ws=S.tab!=='seen',ns=S.tab==='want';if(ns&&S.sort==='score')S.sort='';if(ws&&S.who==='best')S.who='';const so=$('sort');if(ns!==(so.options.length<3))so.replaceChildren(...[['','Спершу нові'],...(ns?[]:[['score','За оцінкою']]),['name','За назвою']].map(([v,t,c])=>{const o=new Option(t,v);if(c)o.dataset.s=c;return o}));const wh=SHOW.filter(o=>!ws||o[0]!=='best');if($('who').options.length!==wh.length)$('who').replaceChildren(...wh.map(([v,t,c])=>{const o=new Option(t,v);if(c)o.dataset.s=c;return o}));$('whopill').hidden=wh.length<2;$('whopill').className='pill '+S.who;
  for(const k of ['kind','who','sort']){const e=$(k);e.value=S[k];e.previousElementSibling.textContent=e.selectedOptions[0].dataset.s||e.selectedOptions[0].text}
  const fs=finding||!!S.q;$('view').classList.toggle('srch',fs);$('stop').hidden=!fs;
- $('head').textContent=S.q?'Знайдено':TAB[S.tab];
+ $('head').textContent=S.q?'Знайдено':S.who==='best'?'Найкраще':TAB[S.tab];
  $('look').innerHTML=grid?ROWS:GRID;$('look').setAttribute('aria-label',grid?'Показати списком':'Показати картинками');
  if(!items)return;
  const q=norm(S.q),v=items.filter(x=>(q?norm([x.title,x.original,x.year,notes[x.id],...list(x.tags),...list(x.genres)].join(' ')).includes(q):tabOf(x)===S.tab)&&(q||!S.kind||(x.kind||'film')===S.kind)&&(q||fits(x)))
@@ -307,7 +309,7 @@ $('del').onclick=async()=>{const x=items.find(i=>i.id===editing);if(!x)return;$(
  catch{err('Не вдалося видалити. Спробуйте ще раз.')}$('del').disabled=false};
 $('link1').onclick=async()=>{const u=URL0+(S.who==='best'?'#both':'#lesia');try{await navigator.clipboard.writeText(u);toast('Посилання скопійовано')}catch{toast(u)}};
 addEventListener('hashchange',()=>{S.who=best()?'best':'';if(best())S.tab='seen';endFind();if($('dlg').open)$('dlg').close();draw();scrollTo(0,0)});
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tab=b.dataset.t;endFind();draw();scrollTo(0,0)};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;if(S.tab==='seen'&&t!=='seen')kept={who:S.who,sort:S.sort};else if(t==='seen'&&S.tab!=='seen'&&kept)Object.assign(S,kept);S.tab=t;endFind();draw();scrollTo(0,0)};
 $('q').oninput=e=>{S.q=e.target.value.trim();draw();scrollTo(0,0)};
 // Під час пошуку поле стоїть угорі, а знайдене одразу під ним, над клавіатурою
 $('q').onfocus=()=>{if(finding)return;finding=true;draw();scrollTo(0,0);setTimeout(()=>scrollTo(0,0),350)};
@@ -320,7 +322,7 @@ $('who').onchange=e=>{S.who=e.target.value;draw()};$('sort').onchange=e=>{S.sort
 const hot=self.claude?.hot;
 hot?.snapshot(()=>({...S,form:$('dlg').open?{id:editing,v:read()}:null}));
 async function start(d){
- d=d||{};if(Object.hasOwn(TAB,d.tab||''))S.tab=d.tab;S.sort=['score','name'].includes(d.sort)?d.sort:'';S.q=$('q').value=d.q||'';S.kind=['film','series'].includes(d.kind)?d.kind:'';S.who=SHOW.some(o=>o[0]===d.who)?d.who:best()?'best':'';draw();
+ d=d||{};if(Object.hasOwn(TAB,d.tab||''))S.tab=d.tab;S.sort=['score','name'].includes(d.sort)?d.sort:'score';S.q=$('q').value=d.q||'';S.kind=['film','series'].includes(d.kind)?d.kind:'';S.who=SHOW.some(o=>o[0]===d.who)?d.who:'best';draw();
  let form=d.form;
  let live=false;
  const saved=async why=>{if(items)return;try{const r=await fetch('data.json');if(!r.ok)throw 0;const j=await r.json();if(!live){items=j;draw()}}catch{if(!items)$('msg').textContent=why}};
