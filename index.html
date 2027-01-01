@@ -195,7 +195,7 @@ const art=x=>{const g=list(x.genres).map(s=>ALIAS[s]||s).filter(s=>s&&Object.has
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
 const isBest=x=>tabOf(x)==='seen'&&list(x.lists).includes('both'),fits=x=>!S.who||(S.who==='best'?isBest(x):x.who===S.who);
 const tabOf=x=>['want','now'].includes(x.status)?x.status:'seen',STEP={want:0,now:1,seen:2};
-const scoreOf=x=>{const n=Number(x.score);return Number.isInteger(n)&&n>=1&&n<=10&&tabOf(x)==='seen'?n:0};
+const scoreOf=x=>{const n=Number(x.score);return Number.isInteger(n)&&n>=1&&n<=10&&tabOf(x)!=='want'?n:0};
 // Спершу збіг у назві, потім у жанрах і думках
 const hit=(x,q)=>{const t=[norm(x.title),norm(x.original)];return t.some(k=>k.startsWith(q))?3:t.some(k=>k.includes(' '+q))?2:t.some(k=>k.includes(q))?1:0};
 const tone=n=>n>7?'good':n>1?'mid':'bad';
@@ -245,8 +245,8 @@ function draw(){
  const ok=!!items;$('view').hidden=!ok;
  $('add').hidden=$('link1').hidden=!edit;const m=edit&&memo;$('memo').hidden=!m;$('memo').lastChild.textContent=m||'';
  for(const b of $('tabs').children)b.setAttribute('aria-pressed',!S.q&&b.dataset.t===S.tab);
- // Оцінки й «Найкраще» є лише в переглянутого
- const ws=S.tab!=='seen';if(ws&&S.sort==='score')S.sort='';if(ws&&S.who==='best')S.who='';const so=$('sort');if(ws!==(so.options.length<3))so.replaceChildren(...[['','Спершу нові'],...(ws?[]:[['score','За оцінкою']]),['name','За назвою']].map(([v,t,c])=>{const o=new Option(t,v);if(c)o.dataset.s=c;return o}));const wh=SHOW.filter(o=>!ws||o[0]!=='best');if($('who').options.length!==wh.length)$('who').replaceChildren(...wh.map(([v,t,c])=>{const o=new Option(t,v);if(c)o.dataset.s=c;return o}));$('whopill').hidden=wh.length<2;$('whopill').className='pill '+S.who;
+ // Оцінки немає лише в «Хочу подивитися», «Найкраще» є лише в переглянутого
+ const ws=S.tab!=='seen',ns=S.tab==='want';if(ns&&S.sort==='score')S.sort='';if(ws&&S.who==='best')S.who='';const so=$('sort');if(ns!==(so.options.length<3))so.replaceChildren(...[['','Спершу нові'],...(ns?[]:[['score','За оцінкою']]),['name','За назвою']].map(([v,t,c])=>{const o=new Option(t,v);if(c)o.dataset.s=c;return o}));const wh=SHOW.filter(o=>!ws||o[0]!=='best');if($('who').options.length!==wh.length)$('who').replaceChildren(...wh.map(([v,t,c])=>{const o=new Option(t,v);if(c)o.dataset.s=c;return o}));$('whopill').hidden=wh.length<2;$('whopill').className='pill '+S.who;
  for(const k of ['kind','who','sort']){const e=$(k);e.value=S[k];e.previousElementSibling.textContent=e.selectedOptions[0].dataset.s||e.selectedOptions[0].text}
  const fs=finding||!!S.q;$('view').classList.toggle('srch',fs);$('stop').hidden=!fs;
  $('head').textContent=S.q?'Знайдено':TAB[S.tab];
@@ -268,7 +268,7 @@ async function shrink(f){const u=URL.createObjectURL(f);try{const i=new Image();
 const fill=v=>{for(const k of F){const e=$('f-'+k);BOX.includes(k)?e.checked=!!v[k]:e.value=v[k]??''}$('f-status').value=tabOf(v);score=scoreOf(v);rows();drawScore();setPic(v.img);tags=list(v.tags);$('f-tag').value='';drawTags()};
 const err=t=>{$('err').hidden=!t;$('err').textContent=t||''};
 let tags=[],score=0;
-const rows=()=>{const st=$('f-status').value,w=st!=='seen';for(const r of $('lists').children)if(r.id!=='whorow')r.hidden=w;$('scorebox').hidden=w;$('whorow').firstChild.textContent={want:'Хто дивитиметься',now:'Хто дивиться',seen:'Дивилися'}[st]};
+const rows=()=>{const st=$('f-status').value,w=st!=='seen';for(const r of $('lists').children)if(r.id!=='whorow')r.hidden=w;$('scorebox').hidden=st==='want';$('whorow').firstChild.textContent={want:'Хто дивитиметься',now:'Хто дивиться',seen:'Дивилися'}[st]};
 // Повторний дотик до тієї самої цифри знімає оцінку
 function drawScore(){$('score').replaceChildren(...[1,2,3,4,5,6,7,8,9,10].map(n=>{const b=el('button',n<=score?'on '+tone(score):'',n);b.type='button';b.setAttribute('aria-pressed',n===score);b.onclick=()=>{score=n===score?0:n;drawScore()};return b}))}
 // Відмітки: усе, що вже є на якомусь фільмі, можна вибрати й для іншого
@@ -288,7 +288,7 @@ $('f-file').onchange=async e=>{const f=e.target.files[0],who=editing;e.target.va
  $('save').disabled=false};
 $('add').onclick=()=>openForm(null);$('cancel').onclick=()=>$('dlg').close();
 $('form').onsubmit=async e=>{e.preventDefault();addTag();const {note,both,who,score:pts,...v}=read(),want=v.status!=='seen',text=note.trim();v.title=v.title.trim();v.original=v.original.trim();if(!v.title)return err('Напишіть назву.');
- v.lists=[both&&!want&&'both','lesia'].filter(Boolean);v.score=want?'':pts||'';v.who=who;
+ v.lists=[both&&!want&&'both','lesia'].filter(Boolean);v.score=v.status==='want'?'':pts||'';v.who=who;
  v.genres=v.genres.split(',').map(s=>s.trim()).filter(Boolean);
  const same=items.find(x=>x.id!==editing&&norm(x.title)===norm(v.title)&&(!v.year||!x.year||String(x.year)===v.year));
  const ahead=x=>!!x&&STEP[v.status]>STEP[tabOf(x)],up=ahead(same);
@@ -296,7 +296,7 @@ $('form').onsubmit=async e=>{e.preventDefault();addTag();const {note,both,who,sc
  $('save').disabled=true;err();
  try{const id=editing||same?.id||Date.now().toString(36)+Math.random().toString(36).slice(2,8),ref=db.doc('films/'+id);
   if(editing)await ref.update({...v,note:text,...(ahead(items.find(x=>x.id===id))?{addedAt:new Date().toISOString()}:{})});
-  else if(same)await ref.update({lists:[...new Set([...list(same.lists),...v.lists])],...(up?{status:v.status,addedAt:new Date().toISOString()}:{}),...(!want?{score:v.score}:{}),...(who?{who}:{}),...(text?{note:text}:{}),...(tags.length?{tags:[...new Set([...list(same.tags),...tags])]}:{})});
+  else if(same)await ref.update({lists:[...new Set([...list(same.lists),...v.lists])],...(up?{status:v.status,addedAt:new Date().toISOString()}:{}),...(v.score?{score:v.score}:{}),...(who?{who}:{}),...(text?{note:text}:{}),...(tags.length?{tags:[...new Set([...list(same.tags),...tags])]}:{})});
   else await ref.set({...v,note:text,addedAt:new Date().toISOString()});
   $('dlg').close();S.tab=v.status;if(S.who==='best'?!both:S.who!==who)S.who='';draw();toast(same?'Уже було записано, тож оновлено':'Збережено')}
  catch{err('Не вдалося зберегти. Перевірте інтернет і спробуйте ще раз.')}
